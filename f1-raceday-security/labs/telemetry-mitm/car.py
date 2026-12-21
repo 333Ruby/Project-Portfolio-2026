@@ -1,5 +1,11 @@
 import random
 import json
+import socket 
+
+HOST = "127.0.0.1"
+PORT = 5005
+
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) 
 
 def make_reading(lap):
     return {
@@ -10,5 +16,5 @@ def make_reading(lap):
     }
 reading = make_reading(5)
 packet = json.dumps(reading)
-print(packet)
-print(packet.encode())
+sock.sendto(packet.encode(), (HOST, PORT))
+print("Sent:", packet)
