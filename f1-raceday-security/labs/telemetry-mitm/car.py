@@ -1,4 +1,5 @@
 import random
+import json
 
 def make_reading(lap):
     return {
@@ -7,5 +8,7 @@ def make_reading(lap):
     "tyre_temp_c": random.randint(90, 110),
     "fuel_kg": random.randint(5, 100)
     }
-print(make_reading(3))
-print(make_reading(1))
+reading = make_reading(5)
+packet = json.dumps(reading)
+print(packet)
+print(packet.encode())
